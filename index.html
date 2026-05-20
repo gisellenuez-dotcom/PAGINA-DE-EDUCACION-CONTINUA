@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educación Continua | Universidad Tecnológica El Retoño</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configuración de temas y colores institucionales para Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'azul-retono': '#0033a0',
+                        'rojo-retono': '#da291c',
+                        'gris-claro': '#f3f4f6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- BARRA DE NAVEGACIÓN (HEADER) -->
+    <header class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotipo / Títulos institucionales -->
+                <div class="flex items-center gap-3">
+                    <img src="https://drive.google.com/thumbnail?id=1o2Nqw7aUPizWAZ1-zeI5L-ENwn9Ke7K1&sz=w500" alt="Logo UTR" class="h-10 md:h-12 w-auto">
+                    <div class="flex flex-col justify-center">
+                        <span class="text-xs tracking-wider text-gray-700 uppercase hidden sm:block">Universidad Tecnológica El Retoño</span>
+                        <span class="text-xl md:text-2xl font-bold text-gray-700">Educación Continua</span>
+                    </div>
+                </div>
+
+                <!-- Menú para Computadora -->
+                <nav class="hidden md:flex space-x-8 font-medium text-gray-700">
+                    <a href="#inicio" class="hover:text-rojo-retono transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-rojo-retono transition-colors">Cursos y Servicios</a>
+                    <a href="#innovacion" class="hover:text-rojo-retono transition-colors">Innovación</a>
+                    <a href="#espacios" class="hover:text-rojo-retono transition-colors">Espacios y Equipos</a>
+                    <a href="#contacto" class="hover:text-rojo-retono transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botón de menú para Celulares -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-azul-retono hover:text-rojo-retono focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú desplegable para Celulares (Oculto por defecto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 shadow-md">
+            <a href="#inicio" class="block px-4 py-3 text-gray-700 hover:text-rojo-retono hover:bg-gray-50 transition-colors">Inicio</a>
+            <a href="#servicios" class="block px-4 py-3 text-gray-700 hover:text-rojo-retono hover:bg-gray-50 transition-colors">Cursos y Servicios</a>
+            <a href="#innovacion" class="block px-4 py-3 text-gray-700 hover:text-rojo-retono hover:bg-gray-50 transition-colors">Innovación</a>
+            <a href="#espacios" class="block px-4 py-3 text-gray-700 hover:text-rojo-retono hover:bg-gray-50 transition-colors">Espacios y Equipos</a>
+            <a href="#contacto" class="block px-4 py-3 text-gray-700 hover:text-rojo-retono hover:bg-gray-50 transition-colors">Contacto</a>
+        </div>
+    </header>
+
+    <!-- ESPACIO PARA COMPENSAR LA BARRA FIJA -->
+    <div class="pt-20"></div>
+
+    <!-- SECCIÓN: INICIO (HERO) -->
+    <section id="inicio" class="relative text-white overflow-hidden bg-cover bg-center" style="background-image: url('https://drive.google.com/thumbnail?id=1vF-9_FAoRJD7BZWjQ1g-dGsbUi59Wku9&sz=w1920');">
+        <!-- Capa oscura -->
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-48 flex flex-col items-center text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                Impulsa tu futuro profesional <br> con Educación Continua
+            </h1>
+            <p class="text-lg md:text-xl mb-10 max-w-3xl text-gray-200">
+                Capacitación de vanguardia, diplomados y cursos diseñados para las exigencias del mercado actual.
+            </p>
+            <a href="#servicios" class="bg-rojo-retono hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
+                Ver Cursos Disponibles
+            </a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: CURSOS Y SERVICIOS CON MENÚ INTERACTIVO -->
+    <section id="servicios" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-azul-retono">Cursos y Servicios</h2>
+                <div class="h-1 w-20 bg-rojo-retono mx-auto mt-4"></div>
+                <p class="mt-4 text-gray-600">Explora nuestra oferta educativa por área de especialidad.</p>
+            </div>
+
+            <!-- Menú interactivo de áreas (Filtros) -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12" id="menu-filtros">
+                <button data-filtro="todos" class="btn-filtro bg-azul-retono text-white px-4 py-2 rounded-full border border-azul-retono transition-colors text-sm font-medium shadow-sm">Todos</button>
+                <button data-filtro="admin" class="btn-filtro bg-white text-gray-600 hover:text-azul-retono px-4 py-2 rounded-full border border-gray-300 hover:border-azul-retono transition-colors text-sm font-medium shadow-sm">Área Administración y Negocios</button>
+                <button data-filtro="ti" class="btn-filtro bg-white text-gray-600 hover:text-azul-retono px-4 py-2 rounded-full border border-gray-300 hover:border-azul-retono transition-colors text-sm font-medium shadow-sm">Área TI</button>
+                <button data-filtro="mecatronica" class="btn-filtro bg-white text-gray-600 hover:text-azul-retono px-4 py-2 rounded-full border border-gray-300 hover:border-azul-retono transition-colors text-sm font-medium shadow-sm">Área Mecatrónica</button>
+                <button data-filtro="diseno" class="btn-filtro bg-white text-gray-600 hover:text-azul-retono px-4 py-2 rounded-full border border-gray-300 hover:border-azul-retono transition-colors text-sm font-medium shadow-sm">Área Diseño Digital y Audiovisual</button>
+                <button data-filtro="idiomas" class="btn-filtro bg-white text-gray-600 hover:text-azul-retono px-4 py-2 rounded-full border border-gray-300 hover:border-azul-retono transition-colors text-sm font-medium shadow-sm">Área Idiomas</button>
+                <button data-filtro="educacion" class="btn-filtro bg-white text-gray-600 hover:text-azul-retono px-4 py-2 rounded-full border border-gray-300 hover:border-azul-retono transition-colors text-sm font-medium shadow-sm">Área Innovación Educativa y Habilidades Docentes</button>
+            </div>
+
+            <!-- Cuadrícula de Cursos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="contenedor-cursos">
+                
+                <!-- Tarjeta: Liderazgo -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="admin">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Taller de Liderazgo]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Taller</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Liderazgo y design thinking para la innovación</h3>
+                        <p class="text-gray-600 mt-3 text-sm grow text-justify">
+                            Servicio de capacitación orientado a desarrollar habilidades de liderazgo, creatividad y pensamiento de diseño para la solución de problemas organizacionales. Está dirigido a mandos medios, coordinadores de área y equipos de proyectos que requieren impulsar la innovación y la mejora continua en su entorno de trabajo, con dinámicas colaborativas y aplicación a casos reales de la organización. El valor para el cliente se refleja en equipos más creativos, enfocados en el usuario y capaces de diseñar soluciones viables y de alto impacto.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Modalidad</span>
+                                <span class="font-bold text-azul-retono text-sm">Virtual (4-12 hrs)</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Mercadotecnia PyMEs -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="admin">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Mercadotecnia]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Curso</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Mercadotecnia aplicada para PyMEs</h3>
+                        <p class="text-gray-600 mt-3 text-sm grow text-justify">
+                            Este servicio brinda herramientas de mercadotecnia para el diseño de estrategias comerciales, promoción y posicionamiento de pequeñas y medianas empresas. Está dirigido a emprendedores, responsables de ventas y personal administrativo que participan en la gestión comercial de negocios, con enfoque práctico y uso de ejemplos cercanos a la realidad de las PyMEs. El cliente obtiene una estructura clara para atraer y fidelizar clientes, mejorando su presencia en el mercado y la rentabilidad del negocio.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Modalidad</span>
+                                <span class="font-bold text-azul-retono text-sm">Presencial/Híbrida (5-20 hrs)</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Impuestos -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="admin">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Impuestos]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Taller</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Impuestos para Empresas y Profesionistas</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                Capacitación práctica diseñada para fortalecer el conocimiento fiscal de emprendedores, personal administrativo, auxiliares contables y profesionistas independientes. Facilita la comprensión y correcta aplicación de las obligaciones fiscales, contribuyendo a mejores decisiones y reducción de riesgos ante el SAT.
+                            </p>
+                            <p>
+                                El programa combina exposición guiada, análisis de casos reales y ejercicios prácticos. Entre los temas principales se incluyen:
+                            </p>
+                            <ul class="list-disc pl-5 space-y-1 text-gray-700 font-medium">
+                                <li>Introducción al sistema fiscal mexicano.</li>
+                                <li>Obligaciones fiscales de personas físicas y morales.</li>
+                                <li>Conceptos básicos de ISR e IVA.</li>
+                                <li>Facturación electrónica y CFDI.</li>
+                                <li>Declaraciones y uso de plataformas SAT.</li>
+                                <li>Prevención de errores fiscales y casos prácticos.</li>
+                            </ul>
+                            <p>
+                                Estructurado en seis módulos progresivos con simulaciones reales. Al finalizar, los participantes recibirán una constancia de acreditación y herramientas para gestionar eficientemente sus obligaciones tributarias.
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Modalidad</span>
+                                <span class="font-bold text-azul-retono text-sm">Presencial/Híbrida (Máx 25 hrs)</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Programación y lógica computacional aplicada -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="ti">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Programación]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Taller</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Programación y lógica computacional aplicada</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-4">
+                            <p>
+                                Capacitación práctica orientada al desarrollo de habilidades básicas de programación, pensamiento lógico y resolución de problemas mediante herramientas computacionales. Ideal para iniciar o fortalecer tu perfil en TI.
+                            </p>
+                            
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-1">Contenidos Principales:</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700">
+                                    <li>Lógica computacional y pensamiento algorítmico.</li>
+                                    <li>Variables, estructuras de control y funciones.</li>
+                                    <li>Estructuras de datos básicas y automatización.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-1">Metodología:</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700">
+                                    <li>Aprendizaje práctico guiado y problemas reales.</li>
+                                    <li>Ejercicios paso a paso y mini proyectos prácticos.</li>
+                                </ul>
+                            </div>
+
+                            <p class="text-xs text-gray-500 italic pt-1">
+                                Al finalizar, los participantes recibirán una constancia de participación del taller.
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Modalidad</span>
+                                <span class="font-bold text-azul-retono text-sm">Híbrida (4-12 hrs)</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Electrónica Digital y Lógica de Programación -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="ti">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Electrónica]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Taller Práctico</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Introducción a la Electrónica Digital y Lógica de Programación</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-4">
+                            <p>
+                                Capacitación práctica diseñada para desarrollar conocimientos fundamentales sobre sistemas digitales, circuitos electrónicos básicos y principios de programación aplicados a entornos industriales y educativos.
+                            </p>
+                            
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-1">Contenidos Principales:</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700">
+                                    <li>Electrónica digital, sistemas binarios y lógica booleana.</li>
+                                    <li>Compuertas lógicas, tablas de verdad y circuitos digitales.</li>
+                                    <li>Relación entre electrónica y programación de rutinas de control.</li>
+                                    <li>Introducción a automatización y sistemas industriales.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-1">Metodología:</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700">
+                                    <li>Aprendizaje guiado y simulación de circuitos.</li>
+                                    <li>Ejercicios técnicos y desarrollo de mini prácticas aplicadas.</li>
+                                </ul>
+                            </div>
+
+                            <p class="text-xs text-gray-500 italic pt-1">
+                                Interacción de hardware y software con constancia de participación.
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Modalidad</span>
+                                <span class="font-bold text-azul-retono text-sm">Presencial (8-20 hrs)</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Diplomado Diseño Mecánico -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="mecatronica">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop" alt="[Imagen de CAD]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Diplomado</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Tecnologías 4.0 del Diseño Mecánico</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                Pon en práctica conocimientos y técnicas para realizar diseño CAD de manera efectiva. Destaca en el mercado laboral competitivo al prepararte para certificaciones internacionales:
+                            </p>
+                            <ul class="list-disc pl-5 space-y-0.5 text-gray-700 font-medium text-xs">
+                                <li>CSWA (Certified Solidworks Associate)</li>
+                                <li>CSWP (Certified SolidWorks Professional)</li>
+                                <li>CSWA-AM (Additive Manufacturing Associate)</li>
+                                <li>CSWA-E (Electrical Design Associate)</li>
+                            </ul>
+                            <p class="text-xs">
+                                Dirigido a ingenieros y diseñadores. 4 módulos que cubren desde nivel básico e impresión 3D hasta diseño eléctrico. (120 hrs / 6 meses aprox).
+                            </p>
+                            
+                            <!-- Cajita de detalles de horario -->
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Horario:</span> Sábados de 9:00 a 14:00 hrs (Teoría Online 10 Hrs / Práctica).</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Lugar:</span> Laboratorios de Cómputo UTR.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$10,000.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Certificación CSWA SolidWorks -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="mecatronica">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=800&auto=format&fit=crop" alt="[Imagen de CAD]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Capacitación y Certificación</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">CSWA SolidWorks</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                <span class="font-bold text-gray-800">Resultado Esperado:</span> Ser un profesional acreditado en Certified SolidWorks Associate (CSWA). Demuestra tu dominio avanzado que toda empresa busca y está dispuesta a recompensar.
+                            </p>
+                            
+                            <!-- Botón para ver temario (simulado con un diseño de caja desplegable) -->
+                            <div class="border border-gray-200 rounded-lg p-3 bg-gray-50">
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2">Temario Extendido (Resumen):</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700 text-xs">
+                                    <li>Entidades, herramientas y relaciones de croquis.</li>
+                                    <li>Salientes y cortes (extrusiones, revoluciones).</li>
+                                    <li>Patrones, cotas, condiciones y propiedades.</li>
+                                    <li>Ensamblajes: componentes y relaciones estándar.</li>
+                                    <li>Geometría de referencia, hojas de dibujo y anotaciones.</li>
+                                    <li>Realidad Aumentada (eDrawings) y Examen CSWA.</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Cajita de detalles de horario -->
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Periodo:</span> 13 de marzo al 15 de mayo (8 semanas).</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Horario:</span> Sábados de 9:00 a 13:00 hrs.</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Lugar:</span> Laboratorios de Cómputo UTR.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$4,090.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Certificación CSWA-AM -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="mecatronica">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1633526543814-9718c8922b7a?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Impresora 3D]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Capacitación y Certificación</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">CSWA-AM Additive Manufacturing (Impresión 3D)</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                Demuestra que posees los conocimientos básicos del mercado actual de la impresión 3D. Los empleadores pueden estar seguros de tu comprensión sobre el uso de impresoras 3D de gama media y gama industrial.
+                            </p>
+                            
+                            <!-- Botón para ver temario -->
+                            <div class="border border-gray-200 rounded-lg p-3 bg-gray-50">
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2">Temario Extendido (Resumen):</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700 text-xs font-medium">
+                                    <li>Tipos de material, máquinas y procesos.</li>
+                                    <li>Diseño para consideraciones de impresión.</li>
+                                    <li>Preparación del modelo de pieza y máquina.</li>
+                                    <li>Acabado posterior a la impresión.</li>
+                                    <li>Funciones del software Slicer y ayudas.</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Cajita de detalles de horario -->
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Modalidad:</span> Presencial u Online (30 Hrs / 6 Sábados).</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Horario:</span> Sábados de 9:00 a 14:00 hrs.</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Lugar:</span> Laboratorios de Cómputo UTR.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$1,574.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Certificación CSWPA-SM Sheet Metal -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="mecatronica">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Manufactura de Lámina]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Certificación Especializada</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">CSWPA-SM Sheet Metal Professional</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                Especialización avanzada enfocada en el diseño paramétrico de piezas de lámina metálica. Desarrolla competencias en modelado, doblado y preparación de componentes listos para fabricación industrial.
+                            </p>
+                            
+                            <!-- Botón para ver temario -->
+                            <div class="border border-gray-200 rounded-lg p-3 bg-gray-50">
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2">Herramientas y Variables (Resumen):</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700 text-xs font-medium">
+                                    <li>Bridas (borde lineal, curvo, inglete) y rincones cerrados.</li>
+                                    <li>Tablas de calibres y cálculo de flexión (Factor K, tolerancias).</li>
+                                    <li>Dobladillos, sacudidas y curvas dibujadas.</li>
+                                    <li>Conformado, aplanado y cálculo automático de patrón plano.</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Cajita de detalles de horario -->
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Modalidad:</span> Presencial u Online.</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Enfoque:</span> Teoría y Práctica (Modelado 3D a Patrón Plano).</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$1,574.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Inglés para Empresas -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="idiomas">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Inglés Corporativo]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Curso</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Inglés para empresas y profesionales</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                Servicio de capacitación enfocado en necesidades de comunicación laboral, reuniones, presentaciones y atención a clientes. Fortalecerás las capacidades comunicativas (habla, escucha, lectura y escritura) mediante didácticas innovadoras.
+                            </p>
+                            <p>
+                                Dirigido a personal administrativo, mandos medios y equipos comerciales de empresas que interactúan con clientes o socios internacionales.
+                            </p>
+                            
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Modalidad:</span> En línea o presencial.</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Duración:</span> 40 horas.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$1,960.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Preparación TOEFL -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="idiomas">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Examen de Inglés]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Taller Especializado</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Preparación para TOEFL</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                Desarrolla habilidades de lectura, escucha, escritura y expresión oral. Con técnicas especializadas y práctica enfocada en cada sección del examen, te ayudaremos a obtener un puntaje competitivo y sentirte seguro el día de la prueba.
+                            </p>
+                            
+                            <div class="border border-gray-200 rounded-lg p-3 bg-gray-50">
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2">Características y Requisitos:</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700 text-xs font-medium">
+                                    <li>Jóvenes y adultos (14 años en adelante).</li>
+                                    <li>Nivel mínimo requerido: B1 (MCER).</li>
+                                    <li>Incluye materiales digitales (Mínimo 10 personas).</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Modalidad:</span> En línea (Trabajo en plataforma + 1.5 hrs clase en vivo).</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Duración:</span> 25 horas totales (5 horas x 5 semanas).</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$1,960.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Tutorías y Acompañamiento Afectivo -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="educacion">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Tutoría y Educación]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Taller</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Tutorías y acompañamiento afectivo</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                La figura del tutor resulta de gran impacto en la formación de los estudiantes, la eficiencia terminal y la disminución del rezago académico. Conoce las características esenciales e incluye estrategias de acompañamiento para brindar atención oportuna.
+                            </p>
+                            
+                            <!-- Botón para ver temario -->
+                            <div class="border border-gray-200 rounded-lg p-3 bg-gray-50">
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2">Temario Principal:</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700 text-xs font-medium">
+                                    <li>Introducción a las tutorías, modalidades y actores involucrados.</li>
+                                    <li>Acción tutorial: funciones, planeación, seguimiento y uso de TICs.</li>
+                                    <li>Acompañamiento individual y desarrollo socio afectivo.</li>
+                                    <li>Primeros auxilios psicológicos, entrevista y escucha activa.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Duración:</span> 40 horas.</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Metodología didáctica:</span> Aprendizaje teórico/expositivo con actividades prácticas autogestivas.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$1,300.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Taller Tecnologías de la Información en la Enseñanza -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="educacion">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Tecnología en la Educación]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Taller</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Tecnologías de la Información en la Enseñanza</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                Optimiza recursos y tiempo a través del uso eficiente de las TIC. Conoce e incluye estrategias que mejoren tu práctica docente o funciones administrativas en planteles educativos ante los nuevos entornos de aprendizaje.
+                            </p>
+                            
+                            <!-- Botón para ver temario -->
+                            <div class="border border-gray-200 rounded-lg p-3 bg-gray-50">
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2">Temario Principal:</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700 text-xs font-medium">
+                                    <li><strong>Planeación:</strong> Google Workspace (Classroom, Drive), herramientas digitales (Canva, Edpuzzle, Quizziz) y rúbricas.</li>
+                                    <li><strong>Ejecución:</strong> Google Meet, Zoom, metodologías lúdicas sincrónicas y foros.</li>
+                                    <li><strong>Evaluación:</strong> Calificación automática y herramientas autoevaluables online.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Duración:</span> 20 horas.</p>
+                                <p class="mt-1"><span class="font-bold text-gray-800">Enfoque:</span> Optimización de la enseñanza-aprendizaje mediante herramientas digitales y TICs.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$1,300.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Gestión de Conflictos Escolares -->
+                <div class="tarjeta-curso bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow border border-gray-100 flex flex-col" data-categoria="educacion">
+                    <div class="h-48 w-full shrink-0">
+                        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=800&auto=format&fit=crop" alt="[Imagen de Gestión de Conflictos Escolares]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col grow">
+                        <span class="text-xs font-bold text-rojo-retono uppercase tracking-wider">Taller</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-2 leading-tight">Gestión de Conflictos Escolares</h3>
+                        
+                        <div class="text-gray-600 mt-3 text-sm grow text-justify space-y-3">
+                            <p>
+                                Capacita a educadores en habilidades y estrategias efectivas para prevenir y resolver problemas de convivencia, promoviendo un ambiente seguro y propicio para el aprendizaje ante los desafíos del sistema educativo.
+                            </p>
+                            
+                            <!-- Botón para ver temario -->
+                            <div class="border border-gray-200 rounded-lg p-3 bg-gray-50">
+                                <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2">Módulos del Temario:</h4>
+                                <ul class="list-disc pl-5 space-y-0.5 text-gray-700 text-xs font-medium">
+                                    <li><strong>Introducción:</strong> Conceptos, importancia y rol del mediador.</li>
+                                    <li><strong>Comunicación:</strong> Escucha activa, empatía y asertividad.</li>
+                                    <li><strong>Prevención:</strong> Detección temprana y promoción de la paz.</li>
+                                    <li><strong>Resolución:</strong> Negociación, mediación y resolución colaborativa.</li>
+                                    <li><strong>Emociones:</strong> Reconocimiento, autorregulación y autocontrol.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mt-2 text-xs">
+                                <p><span class="font-bold text-gray-800">Duración total:</span> 25 horas.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center shrink-0">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Inversión</span>
+                                <span class="font-bold text-azul-retono text-sm">$1,500.00 MXN</span>
+                            </div>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Registrarme &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensaje cuando un filtro no tiene cursos -->
+                <div id="mensaje-vacio" class="hidden col-span-full text-center py-12">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">No hay cursos disponibles</h3>
+                    <p class="mt-1 text-sm text-gray-500">Pronto agregaremos nuevas opciones para esta área.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: VR CENTER 4.0 -->
+    <section id="innovacion" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2">
+                <h2 class="text-3xl font-bold text-azul-retono mb-4">VR Center 4.0</h2>
+                <div class="h-1 w-20 bg-rojo-retono mb-6"></div>
+                <p class="text-gray-600 mb-4 leading-relaxed text-justify">
+                    El VR Center es un espacio especializado de la Universidad Tecnológica El Retoño diseñado para ofrecer experiencias de realidad virtual aplicadas a la capacitación, la simulación y el desarrollo de proyectos innovadores. Está dirigido a empresas, instituciones educativas y organizaciones que buscan entrenar a su personal en entornos seguros, controlados y altamente inmersivos.
+                </p>
+                <p class="text-gray-600 mb-8 leading-relaxed text-justify">
+                    Mediante simulaciones multiusuario, recorridos virtuales y escenarios personalizados, permite practicar procedimientos y experimentar situaciones complejas sin riesgo real. El valor radica en la mejora de retención de conocimientos, reducción de costos de entrenamiento y la posibilidad de prototipar procesos en un entorno virtual antes de implementarlos en campo.
+                </p>
+                
+                <h3 class="text-xl font-bold text-azul-retono mb-4">Servicios del VR Center</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-rojo-retono mr-3 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-700 text-sm">Diseño y ejecución de simulaciones de capacitación por competencias (seguridad industrial, procesos productivos, operación de equipos, atención al cliente).</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-rojo-retono mr-3 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-700 text-sm">Recorridos virtuales personalizados de instalaciones, plantas, campus o entornos urbanos para promoción, inducción o capacitación interna.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-rojo-retono mr-3 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-700 text-sm">Desarrollo de experiencias educativas inmersivas para programas de formación técnica, universitaria y educación continua.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-rojo-retono mr-3 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-700 text-sm">Laboratorio para proyectos de realidad virtual y videojuegos educativos, en colaboración con empresas y otras instituciones.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-rojo-retono mr-3 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span class="text-gray-700 text-sm">Integración de herramientas CAD, inteligencia artificial y analítica de datos para el seguimiento del desempeño de los participantes.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="lg:w-1/2 w-full mt-8 lg:mt-0">
+                <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-white">
+                    <img src="https://drive.google.com/thumbnail?id=1p6xdESWe8T7I2CE17wjpViue7C9GXPRX&sz=w1000" alt="[Imagen del VR Center 4.0]" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: ESPACIOS Y EQUIPOS (Renta) -->
+    <section id="espacios" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-azul-retono">Renta de Espacios y Equipos</h2>
+                <div class="h-1 w-20 bg-rojo-retono mx-auto mt-4"></div>
+                <p class="mt-4 text-gray-600">Instalaciones de primer nivel y equipamiento de vanguardia para tus eventos, proyectos, capacitaciones o actividades recreativas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tarjeta: Salas de conferencia -->
+                <div class="bg-white rounded-xl shadow p-5 flex flex-col hover:shadow-lg transition-shadow border border-gray-100 h-full justify-between">
+                    <div>
+                        <div class="w-full h-48 overflow-hidden rounded mb-4">
+                            <img src="https://drive.google.com/thumbnail?id=1caRHfy30ywVoLz7IbWkmjHpHLPoJntpa&sz=w800" alt="[Imagen de Salas de Conferencia]" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Salas de conferencia</h3>
+                        <p class="text-xs text-gray-600 mt-2 text-justify">
+                            Espacios versátiles para reuniones, cursos de capacitación, talleres y sesiones de trabajo con grupos pequeños y medianos. Cuentan con mobiliario adaptable, proyector o pantalla y conexión a internet. Son ideales para empresas, instituciones educativas y organizaciones que requieren un entorno profesional para formación y reuniones.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-gray-100">
+                        <span class="inline-block bg-blue-50 text-azul-retono text-xs px-2 py-1 rounded font-semibold mb-2">Capacidad: 30 personas</span>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-900 text-sm">$650.00 MXN / hr</span>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Cotizar &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Smart Room -->
+                <div class="bg-white rounded-xl shadow p-5 flex flex-col hover:shadow-lg transition-shadow border border-gray-100 h-full justify-between">
+                    <div>
+                        <div class="w-full h-48 overflow-hidden rounded mb-4">
+                            <img src="https://drive.google.com/thumbnail?id=1NOHajd6SJNyNCKyW6bPst3iItQgM_AVV&sz=w800" alt="[Imagen del Smart Room]" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Smart Room</h3>
+                        <p class="text-xs text-gray-600 mt-2 text-justify">
+                            Espacio equipado con tecnología de videoconferencia de alta calidad para reuniones remotas, entrevistas, defensas académicas y sesiones híbridas. Permite conectar equipos de trabajo en distintas ubicaciones, con audio y video optimizados para una comunicación clara. Es una solución práctica para organizaciones que trabajan con equipos distribuidos o colaboradores internacionales.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-gray-100">
+                        <span class="inline-block bg-blue-50 text-azul-retono text-xs px-2 py-1 rounded font-semibold mb-2">Capacidad: 30 personas</span>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-900 text-sm">$630.00 MXN / hr</span>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Cotizar &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Sala Audiovisual -->
+                <div class="bg-white rounded-xl shadow p-5 flex flex-col hover:shadow-lg transition-shadow border border-gray-100 h-full justify-between">
+                    <div>
+                        <div class="w-full h-48 overflow-hidden rounded mb-4">
+                            <img src="https://drive.google.com/thumbnail?id=1PfJPdAFwykdD1AGmKGyZnNWyNBSYE_RT&sz=w800" alt="[Imagen de la Sala Audiovisual]" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Sala audiovisual</h3>
+                        <p class="text-xs text-gray-600 mt-2 text-justify">
+                            Sala preparada para la proyección de materiales multimedia, presentaciones y exhibiciones de contenido audiovisual. Ofrece sistema de sonido, proyección y condiciones óptimas de iluminación para una experiencia cómoda para los asistentes. Es adecuada para estrenos internos, muestras de proyectos, clases magistrales y conferencias temáticas.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-gray-100">
+                        <span class="inline-block bg-blue-50 text-azul-retono text-xs px-2 py-1 rounded font-semibold mb-2">Capacidad: 85, 100 y 200 personas</span>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-900 text-sm">$630.00 MXN / hr</span>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Cotizar &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Cancha de fútbol 7 -->
+                <div class="bg-white rounded-xl shadow p-5 flex flex-col hover:shadow-lg transition-shadow border border-gray-100 h-full justify-between">
+                    <div>
+                        <div class="w-full h-48 overflow-hidden rounded mb-4">
+                            <img src="https://drive.google.com/thumbnail?id=1jUA8dPX_TWWu9ONqJ5qkNW-5aRcKKBk9&sz=w800" alt="[Imagen de la Cancha de Fútbol]" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Cancha de fútbol 7</h3>
+                        <p class="text-xs text-gray-600 mt-2 text-justify">
+                            Espacio deportivo disponible para torneos empresariales, eventos de integración, ligas internas y actividades recreativas. Ofrece un entorno seguro y adecuado para fomentar el trabajo en equipo, el bienestar y la convivencia entre colaboradores. Es un complemento ideal para jornadas de team building y programas de salud ocupacional.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-gray-100">
+                        <span class="inline-block bg-blue-50 text-azul-retono text-xs px-2 py-1 rounded font-semibold mb-2">Formato: Torneos / Recreativo</span>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-900 text-sm">$420.00 MXN / juego</span>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Reservar &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Renta de equipo especializado AR/VR -->
+                <div class="bg-white rounded-xl shadow p-5 flex flex-col hover:shadow-lg transition-shadow border border-gray-100 h-full justify-between">
+                    <div>
+                        <div class="w-full h-48 overflow-hidden rounded mb-4">
+                            <img src="https://drive.google.com/thumbnail?id=1DBRAYA7qDmyMz6BGrGBNRs9jVFnReDha&sz=w800" alt="[Imagen de Equipos de Realidad Virtual]" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Equipamiento Especializado AR/VR</h3>
+                        <p class="text-xs text-gray-600 mt-2 text-justify">
+                            Renta de equipo especializado para desarrollos de Realidad Aumentada y Realidad Virtual en el VR Center (VRC) de la UTR. Incluye dispositivos tecnológicos de alto desempeño ideales para proyectos de innovación, capacitación inmersiva, simulación, demostraciones tecnológicas y experiencias interactivas con conectividad y compatibilidad avanzada para entornos educativos, empresariales y de investigación.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-gray-100">
+                        <span class="inline-block bg-blue-50 text-azul-retono text-xs px-2 py-1 rounded font-semibold mb-2">Disponibilidad: Por unidad / día</span>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-900 text-sm">$400.00 - $2,000.00 MXN</span>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Cotizar &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Mac Lab de diseño digital -->
+                <div class="bg-white rounded-xl shadow p-5 flex flex-col hover:shadow-lg transition-shadow border border-gray-100 h-full justify-between">
+                    <div>
+                        <div class="w-full h-48 overflow-hidden rounded mb-4">
+                            <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?q=80&w=800&auto=format&fit=crop" alt="[Imagen del Laboratorio Mac]" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Mac Lab de diseño digital</h3>
+                        <p class="text-xs text-gray-600 mt-2 text-justify">
+                            Laboratorio equipado con computadoras de alto desempeño y software especializado para diseño digital, animación, edición de imagen, audio y video. Está disponible para cursos, talleres, certificaciones y proyectos de producción creativa, permitiendo a las organizaciones desarrollar o fortalecer capacidades en diseño y producción digital con infraestructura profesional.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-gray-100">
+                        <span class="inline-block bg-blue-50 text-azul-retono text-xs px-2 py-1 rounded font-semibold mb-2">Infraestructura: Apple OS / Diseño</span>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-900 text-sm">$630.00 MXN / hr</span>
+                            <a href="#contacto" class="text-rojo-retono font-semibold text-sm hover:underline">Cotizar &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: CONTACTO Y REGISTRO -->
+    <section id="contacto" class="py-16 bg-azul-retono text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold">Solicita Información o Regístrate</h2>
+                <p class="mt-4 text-gray-200">Completa el formulario y nos pondremos en contacto contigo a la brevedad.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-2xl p-8 text-gray-800">
+                <form id="formulario-contacto" name="submit-to-google-sheet">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre completo *</label>
+                            <input type="text" name="nombre" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-azul-retono focus:border-azul-retono outline-none transition-shadow">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico *</label>
+                            <input type="email" name="correo" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-azul-retono focus:border-azul-retono outline-none transition-shadow">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono (WhatsApp)</label>
+                            <input type="tel" name="telefono" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-azul-retono focus:border-azul-retono outline-none transition-shadow">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Me interesa: *</label>
+                            <select name="interes" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-azul-retono focus:border-azul-retono outline-none bg-white">
+                                <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="Cursos o diplomados">Un curso o diplomado</option>
+                                <option value="Renta de espacios">Renta de espacios o equipos</option>
+                                <option value="Otra duda">Otra duda</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Mensaje / Curso o Equipo de interés</label>
+                            <textarea name="mensaje" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-azul-retono focus:border-azul-retono outline-none transition-shadow"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <button type="submit" id="btn-enviar" class="bg-rojo-retono hover:bg-red-700 text-white font-bold py-3 px-10 rounded-lg shadow-md transition-colors w-full md:w-auto">
+                            Enviar Solicitud
+                        </button>
+                    </div>
+                </form>
+                <div id="mensaje-exito" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg text-center font-medium">
+                    ¡Gracias! Tu mensaje ha sido enviado con éxito. Muy pronto nos pondremos en contacto contigo.
+                </div>
+                <div id="mensaje-error" class="hidden mt-4 p-4 bg-red-100 text-red-700 rounded-lg text-center font-medium">
+                    Hubo un error al enviar tu solicitud. Por favor, intenta nuevamente.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer class="bg-gray-900 text-gray-400 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <h4 class="text-white font-bold text-lg">Universidad Tecnológica El Retoño</h4>
+                    <p class="text-sm">Departamento de Educación Continua</p>
+                </div>
+                <div class="text-sm text-center md:text-right">
+                    <p>Carretera a San Bartolo Km 2, El Retoño, Ags.</p>
+                    <p>Tel: (449) 500 0000</p>
+                </div>
+            </div>
+            <!-- Créditos discretos del diseño -->
+            <div class="mt-8 pt-4 border-t border-gray-800 text-center text-xs text-gray-500">
+                Diseño creado por Giselle de la Nuez, Coordinadora de Educación Continua, UTR 2026.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS DE FUNCIONALIDAD -->
+    <script>
+        // 1. Menú celular
+        const btnMenu = document.getElementById('mobile-menu-button');
+        const menuCelular = document.getElementById('mobile-menu');
+        btnMenu.addEventListener('click', () => menuCelular.classList.toggle('hidden'));
+
+        // 2. FORMULARIO CONECTADO A GOOGLE SHEETS
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxzF0PUnMEfXx-U0NGjp7Xvr3WByn7TTBm66-7ODLpd8JNW25Jr-EfNnMmebA2iyV5p/exec';
+        const form = document.forms['submit-to-google-sheet'];
+        const btnEnviar = document.getElementById('btn-enviar');
+        const mensajeExito = document.getElementById('mensaje-exito');
+        const mensajeError = document.getElementById('mensaje-error');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            btnEnviar.disabled = true;
+            btnEnviar.textContent = 'Enviando...';
+            mensajeError.classList.add('hidden');
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    form.style.display = 'none';
+                    mensajeExito.classList.remove('hidden');
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    mensajeError.classList.remove('hidden');
+                    btnEnviar.disabled = false;
+                    btnEnviar.textContent = 'Enviar Solicitud';
+                });
+        });
+
+        // 3. LOGICA DEL MENÚ DE FILTROS DE CURSOS
+        const botonesFiltro = document.querySelectorAll('.btn-filtro');
+        const tarjetasCursos = document.querySelectorAll('.tarjeta-curso');
+        const mensajeVacio = document.getElementById('mensaje-vacio');
+
+        botonesFiltro.forEach(boton => {
+            boton.addEventListener('click', () => {
+                // Quitar color azul a todos los botones y ponerlos blancos
+                botonesFiltro.forEach(b => {
+                    b.classList.remove('bg-azul-retono', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-600');
+                });
+                
+                // Poner color azul solo al botón que se le dio clic
+                boton.classList.remove('bg-white', 'text-gray-600');
+                boton.classList.add('bg-azul-retono', 'text-white');
+
+                // Saber qué categoría eligió el usuario
+                const categoriaSeleccionada = boton.getAttribute('data-filtro');
+                let cursosVisibles = 0;
+
+                // Ocultar o mostrar tarjetas
+                tarjetasCursos.forEach(tarjeta => {
+                    const categoriaTarjeta = tarjeta.getAttribute('data-categoria');
+                    
+                    if (categoriaSeleccionada === 'todos' || categoriaSeleccionada === categoriaTarjeta) {
+                        tarjeta.classList.remove('hidden'); // Mostrar
+                        cursosVisibles++;
+                    } else {
+                        tarjeta.classList.add('hidden'); // Ocultar
+                    }
+                });
+
+                // Si no hay cursos para esa categoría, mostrar mensaje de aviso
+                if (cursosVisibles === 0) {
+                    mensajeVacio.classList.remove('hidden');
+                } else {
+                    mensajeVacio.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
